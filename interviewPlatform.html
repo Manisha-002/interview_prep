@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterviewPro - 360° Company Interview Prep</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-out;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a8 8 0 100 16 8 8 0 000-16zM9 9a1 1 0 112 0v4a1 1 0 11-2 0V9zm1-5a1 1 0 100 2 1 1 0 000-2z"/>
+                    </svg>
+                    <h1 class="text-2xl font-bold">InterviewPro</h1>
+                </div>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-purple-200 transition">Companies</a>
+                    <a href="#" class="hover:text-purple-200 transition">Mock Interviews</a>
+                    <a href="#" class="hover:text-purple-200 transition">Resources</a>
+                    <a href="#" class="hover:text-purple-200 transition">My Prep</a>
+                </nav>
+                <button class="bg-white text-purple-600 px-4 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <div class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-2 text-center">Find Your Dream Company</h2>
+            <p class="text-purple-100 text-center mb-8">360° interview insights and AI-powered preparation</p>
+            <div class="max-w-2xl mx-auto">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="companySearch"
+                        placeholder="Search companies (e.g., Google, Amazon, Microsoft...)" 
+                        class="w-full px-6 py-4 rounded-full text-gray-800 text-lg focus:outline-none focus:ring-4 focus:ring-purple-300"
+                    >
+                    <button class="absolute right-2 top-2 bg-purple-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-purple-700 transition">
+                        Search
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-6 py-8">
+        <!-- Company Selection -->
+        <div id="companyGrid" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Company cards will be populated here -->
+        </div>
+
+        <!-- Company Details View -->
+        <div id="companyDetails" class="hidden fade-in">
+            <!-- Navigation Tabs -->
+            <div class="bg-white rounded-lg shadow-md mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="flex space-x-8 px-6" id="tabNav">
+                        <button class="tab-btn py-4 border-b-2 border-purple-600 text-purple-600 font-semibold" data-tab="overview">
+                            Overview
+                        </button>
+                        <button class="tab-btn py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="culture">
+                            Work Culture
+                        </button>
+                        <button class="tab-btn py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="rounds">
+                            Interview Rounds
+                        </button>
+                        <button class="tab-btn py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="questions">
+                            Questions
+                        </button>
+                        <button class="tab-btn py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="resources">
+                            Resources
+                        </button>
+                        <button class="tab-btn py-4 border-b-2 border-transparent text-gray-500 hover:text-gray-700" data-tab="mock">
+                            AI Mock Interview
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Tab Content -->
+            <div id="tabContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Sample company data
+        const companies = [
+            {
+                id: 1,
+                name: 'Google',
+                logo: '🔍',
+                color: 'bg-blue-500',
+                rating: 4.5,
+                employees: '150K+',
+                difficulty: 'Hard',
+                successRate: '12%'
+            },
+            {
+                id: 2,
+                name: 'Amazon',
+                logo: '📦',
+                color: 'bg-orange-500',
+                rating: 4.2,
+                employees: '1.5M+',
+                difficulty: 'Hard',
+                successRate: '15%'
+            },
+            {
+                id: 3,
+                name: 'Microsoft',
+                logo: '🪟',
+                color: 'bg-blue-600',
+                rating: 4.4,
+                employees: '220K+',
+                difficulty: 'Medium-Hard',
+                successRate: '18%'
+            },
+            {
+                id: 4,
+                name: 'Meta',
+                logo: '👥',
+                color: 'bg-blue-700',
+                rating: 4.3,
+                employees: '86K+',
+                difficulty: 'Hard',
+                successRate: '10%'
+            },
+            {
+                id: 5,
+                name: 'Apple',
+                logo: '🍎',
+                color: 'bg-gray-800',
+                rating: 4.3,
+                employees: '164K+',
+                difficulty: 'Hard',
+                successRate: '14%'
+            },
+            {
+                id: 6,
+                name: 'Netflix',
+                logo: '🎬',
+                color: 'bg-red-600',
+                rating: 4.1,
+                employees: '12K+',
+                difficulty: 'Very Hard',
+                successRate: '8%'
+            },
+            {
+                id: 7,
+                name: 'Uber',
+                logo: '🚗',
+                color: 'bg-black',
+                rating: 3.9,
+                employees: '32K+',
+                difficulty: 'Medium',
+                successRate: '22%'
+            },
+            {
+                id: 8,
+                name: 'Airbnb',
+                logo: '🏠',
+                color: 'bg-pink-500',
+                rating: 4.2,
+                employees: '6K+',
+                difficulty: 'Hard',
+                successRate: '11%'
+            }
+        ];
+
+        const companyData = {
+            1: { // Google
+                name: 'Google',
+                overview: {
+                    description: 'Google is a global technology leader focused on organizing the world\'s information and making it universally accessible and useful.',
+                    positions: ['Software Engineer', 'Product Manager', 'Data Scientist', 'UX Designer'],
+                    locations: ['Mountain View, CA', 'New York, NY', 'Seattle, WA', 'Austin, TX'],
+                    avgSalary: '$180K - $350K'
+                },
+                culture: {
+                    values: ['Innovation First', 'User Focus', 'Think Big', 'Respect & Inclusion'],
+                    workLife: 4.2,
+                    benefits: ['Free meals', '20% time for passion projects', 'Excellent healthcare', 'Stock options', 'Learning budget'],
+                    environment: 'Collaborative, fast-paced, and innovation-driven. Googlers enjoy autonomy and are encouraged to take risks.',
+                    reviews: [
+                        { rating: 5, text: 'Amazing culture, brilliant colleagues, and cutting-edge projects', author: 'SWE L5', verified: true },
+                        { rating: 4, text: 'Great benefits and compensation, but can be bureaucratic at times', author: 'PM', verified: true }
+                    ]
+                },
+                rounds: [
+                    {
+                        name: 'Phone Screen',
+                        duration: '45 min',
+                        description: 'Initial technical screening with a Google engineer',
+                        focus: ['Data Structures', 'Algorithms', 'Problem Solving'],
+                        tips: 'Practice coding on a collaborative editor. Think out loud and explain your approach.'
+                    },
+                    {
+                        name: 'Technical Interview (4-5 rounds)',
+                        duration: '45 min each',
+                        description: 'On-site or virtual technical deep dives',
+                        focus: ['Coding', 'System Design', 'Algorithms', 'Data Structures'],
+                        tips: 'Focus on scalability and clean code. Be ready to optimize solutions.'
+                    },
+                    {
+                        name: 'Behavioral ("Googleyness")',
+                        duration: '30-45 min',
+                        description: 'Cultural fit and leadership assessment',
+                        focus: ['Problem Solving', 'Leadership', 'Communication', 'Adaptability'],
+                        tips: 'Use STAR method. Show humility and eagerness to learn.'
+                    },
+                    {
+                        name: 'Team Match',
+                        duration: 'Varies',
+                        description: 'Meet with potential teams after passing interviews',
+                        focus: ['Project Interest', 'Team Fit'],
+                        tips: 'Research teams beforehand and come with thoughtful questions.'
+                    }
+                ],
+                questions: {
+                    technical: [
+                        { q: 'Implement LRU Cache', difficulty: 'Medium', frequency: 95 },
+                        { q: 'Design a URL shortener', difficulty: 'Medium', frequency: 88 },
+                        { q: 'Find k closest points to origin', difficulty: 'Medium', frequency: 82 },
+                        { q: 'Merge k sorted lists', difficulty: 'Hard', frequency: 79 },
+                        { q: 'Design Google Drive', difficulty: 'Hard', frequency: 85 }
+                    ],
+                    behavioral: [
+                        { q: 'Tell me about a time you failed', frequency: 92 },
+                        { q: 'How do you handle disagreement with a teammate?', frequency: 88 },
+                        { q: 'Describe your most challenging project', frequency: 85 },
+                        { q: 'Why Google?', frequency: 95 }
+                    ]
+                },
+                resources: [
+                    { title: 'Google Interview Prep Guide', type: 'PDF', verified: true, rating: 4.8, url: '#' },
+                    { title: 'System Design Primer', type: 'GitHub', verified: true, rating: 4.9, url: '#' },
+                    { title: 'LeetCode Google Tagged', type: 'Website', verified: true, rating: 4.7, url: '#' },
+                    { title: 'Mock Interview Practice', type: 'Video', verified: true, rating: 4.6, url: '#' }
+                ]
+            }
+        };
+
+        // Render company grid
+        function renderCompanyGrid() {
+            const grid = document.getElementById('companyGrid');
+            grid.innerHTML = companies.map(company => `
+                <div class="bg-white rounded-lg shadow-md p-6 card-hover cursor-pointer" onclick="showCompany(${company.id})">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="text-4xl ${company.color} w-16 h-16 rounded-lg flex items-center justify-center">
+                            ${company.logo}
+                        </div>
+                        <div class="flex items-center space-x-1">
+                            <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                            </svg>
+                            <span class="text-gray-700 font-semibold">${company.rating}</span>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">${company.name}</h3>
+                    <div class="space-y-2 text-sm text-gray-600">
+                        <div class="flex justify-between">
+                            <span>Employees:</span>
+                            <span class="font-semibold">${company.employees}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Difficulty:</span>
+                            <span class="font-semibold text-orange-600">${company.difficulty}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Success Rate:</span>
+                            <span class="font-semibold text-green-600">${company.successRate}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show company details
+        function showCompany(companyId) {
+            document.getElementById('companyGrid').classList.add('hidden');
+            document.getElementById('companyDetails').classList.remove('hidden');
+            currentCompany = companyId;
+            showTab('overview');
+        }
+
+        let currentCompany = 1;
+
+        // Tab switching
+        function showTab(tabName) {
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                if (tab.dataset.tab === tabName) {
+                    tab.classList.add('border-purple-600', 'text-purple-600');
+                    tab.classList.remove('border-transparent', 'text-gray-500');
+                } else {
+                    tab.classList.remove('border-purple-600', 'text-purple-600');
+                    tab.classList.add('border-transparent', 'text-gray-500');
+                }
+            });
+
+            const content = document.getElementById('tabContent');
+            const data = companyData[currentCompany];
+
+            switch(tabName) {
+                case 'overview':
+                    content.innerHTML = renderOverview(data);
+                    break;
+                case 'culture':
+                    content.innerHTML = renderCulture(data);
+                    break;
+                case 'rounds':
+                    content.innerHTML = renderRounds(data);
+                    break;
+                case 'questions':
+                    content.innerHTML = renderQuestions(data);
+                    break;
+                case 'resources':
+                    content.innerHTML = renderResources(data);
+                    break;
+                case 'mock':
+                    content.innerHTML = renderMockInterview(data);
+                    break;
+            }
+        }
+
+        function renderOverview(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <button onclick="backToGrid()" class="mb-6 text-purple-600 hover:text-purple-800 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        Back to Companies
+                    </button>
+                    
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">${data.name}</h2>
+                    <p class="text-gray-600 text-lg mb-6">${data.overview.description}</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                        <div class="bg-purple-50 rounded-lg p-6">
+                            <h3 class="font-semibold text-lg mb-3 text-purple-800">Average Salary Range</h3>
+                            <p class="text-2xl font-bold text-purple-600">${data.overview.avgSalary}</p>
+                        </div>
+                        <div class="bg-blue-50 rounded-lg p-6">
+                            <h3 class="font-semibold text-lg mb-3 text-blue-800">Top Locations</h3>
+                            <div class="flex flex-wrap gap-2">
+                                ${data.overview.locations.map(loc => `
+                                    <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm">${loc}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <h3 class="font-semibold text-lg mb-3">Popular Positions</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            ${data.overview.positions.map(pos => `
+                                <div class="bg-gray-50 rounded-lg p-4 text-center hover:bg-gray-100 transition cursor-pointer">
+                                    <p class="font-medium text-gray-800">${pos}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Ready to prepare?</h3>
+                        <p class="mb-4">Explore interview rounds, practice questions, and take AI-powered mock interviews.</p>
+                        <button onclick="showTab('rounds')" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                            Start Preparing →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCulture(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Work Culture at ${data.name}</h2>
+                    
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4">Core Values</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            ${data.culture.values.map(value => `
+                                <div class="bg-purple-50 rounded-lg p-4 text-center">
+                                    <p class="font-medium text-purple-800">${value}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4">Work-Life Balance</h3>
+                        <div class="flex items-center space-x-4">
+                            <div class="flex-1 bg-gray-200 rounded-full h-4">
+                                <div class="bg-green-500 h-4 rounded-full" style="width: ${data.culture.workLife * 20}%"></div>
+                            </div>
+                            <span class="text-xl font-bold text-gray-800">${data.culture.workLife}/5.0</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4">Benefits & Perks</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            ${data.culture.benefits.map(benefit => `
+                                <div class="flex items-center space-x-3 bg-gray-50 rounded-lg p-3">
+                                    <svg class="w-5 h-5 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span class="text-gray-700">${benefit}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4">Work Environment</h3>
+                        <p class="text-gray-600 bg-gray-50 rounded-lg p-4">${data.culture.environment}</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg mb-4">Employee Reviews</h3>
+                        <div class="space-y-4">
+                            ${data.culture.reviews.map(review => `
+                                <div class="border border-gray-200 rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="flex">
+                                                ${Array(review.rating).fill('⭐').join('')}
+                                            </div>
+                                            ${review.verified ? '<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded">Verified</span>' : ''}
+                                        </div>
+                                        <span class="text-sm text-gray-500">${review.author}</span>
+                                    </div>
+                                    <p class="text-gray-700">${review.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRounds(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Interview Process at ${data.name}</h2>
+                    
+                    <div class="mb-8">
+                        <div class="flex items-center justify-between bg-blue-50 rounded-lg p-4">
+                            <div>
+                                <p class="text-sm text-blue-600 font-semibold">Total Rounds</p>
+                                <p class="text-2xl font-bold text-blue-800">${data.rounds.length}</p>
+                            </div>
+                            <div>
+                                <p class="text-sm text-blue-600 font-semibold">Typical Duration</p>
+                                <p class="text-2xl font-bold text-blue-800">3-4 weeks</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        ${data.rounds.map((round, index) => `
+                            <div class="border border-gray-200 rounded-lg p-6">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="bg-purple-600 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold">
+                                            ${index + 1}
+                                        </div>
+                                        <div>
+                                            <h3 class="font-bold text-lg text-gray-800">${round.name}</h3>
+                                            <p class="text-sm text-gray-500">${round.duration}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-gray-600 mb-4">${round.description}</p>
+                                
+                                <div class="mb-4">
+                                    <h4 class="font-semibold text-sm text-gray-700 mb-2">Focus Areas:</h4>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${round.focus.map(area => `
+                                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">${area}</span>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4">
+                                    <p class="text-sm font-semibold text-yellow-800 mb-1">💡 Insider Tip</p>
+                                    <p class="text-sm text-yellow-700">${round.tips}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-8 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">Practice for each round</h3>
+                        <p class="mb-4">Take AI-powered mock interviews tailored to each interview round.</p>
+                        <button onclick="showTab('mock')" class="bg-white text-purple-600 px-6 py-2 rounded-lg font-semibold hover:bg-purple-50 transition">
+                            Start Mock Interview →
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderQuestions(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">High Probability Questions</h2>
+                    
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4 flex items-center">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded mr-2">💻</span>
+                            Technical Questions
+                        </h3>
+                        <div class="space-y-3">
+                            ${data.questions.technical.map(q => `
+                                <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-300 transition">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex-1">
+                                            <p class="font-medium text-gray-800">${q.q}</p>
+                                            <div class="flex items-center space-x-3 mt-2">
+                                                <span class="text-sm ${q.difficulty === 'Easy' ? 'text-green-600' : q.difficulty === 'Medium' ? 'text-yellow-600' : 'text-red-600'} font-semibold">
+                                                    ${q.difficulty}
+                                                </span>
+                                                <div class="flex items-center space-x-1">
+                                                    <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                        <div class="bg-purple-600 h-2 rounded-full" style="width: ${q.frequency}%"></div>
+                                                    </div>
+                                                    <span class="text-xs text-gray-500">${q.frequency}% asked</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 bg-purple-100 text-purple-600 px-4 py-2 rounded-lg hover:bg-purple-200 transition text-sm font-semibold">
+                                            Practice
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="font-semibold text-lg mb-4 flex items-center">
+                            <span class="bg-green-600 text-white px-3 py-1 rounded mr-2">💬</span>
+                            Behavioral Questions
+                        </h3>
+                        <div class="space-y-3">
+                            ${data.questions.behavioral.map(q => `
+                                <div class="border border-gray-200 rounded-lg p-4 hover:border-purple-300 transition">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex-1">
+                                            <p class="font-medium text-gray-800">${q.q}</p>
+                                            <div class="flex items-center space-x-1 mt-2">
+                                                <div class="w-24 bg-gray-200 rounded-full h-2">
+                                                    <div class="bg-green-600 h-2 rounded-full" style="width: ${q.frequency}%"></div>
+                                                </div>
+                                                <span class="text-xs text-gray-500">${q.frequency}% asked</span>
+                                            </div>
+                                        </div>
+                                        <button class="ml-4 bg-green-100 text-green-600 px-4 py-2 rounded-lg hover:bg-green-200 transition text-sm font-semibold">
+                                            Prepare Answer
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-8 bg-blue-50 border border-blue-200 rounded-lg p-6">
+                        <h3 class="font-semibold text-blue-800 mb-2">📊 Question Bank Statistics</h3>
+                        <p class="text-blue-700 text-sm">Based on 2,847 verified interview experiences from the past 6 months</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderResources(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Verified Prep Resources</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${data.resources.map(resource => `
+                            <div class="border border-gray-200 rounded-lg p-6 hover:border-purple-300 transition card-hover">
+                                <div class="flex items-start justify-between mb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="text-2xl">
+                                            ${resource.type === 'PDF' ? '📄' : resource.type === 'GitHub' ? '💻' : resource.type === 'Website' ? '🌐' : '🎥'}
+                                        </span>
+                                        ${resource.verified ? '<span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-semibold">✓ Verified</span>' : ''}
+                                    </div>
+                                    <div class="flex items-center space-x-1">
+                                        <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                                        </svg>
+                                        <span class="text-sm font-semibold text-gray-700">${resource.rating}</span>
+                                    </div>
+                                </div>
+                                <h3 class="font-bold text-lg text-gray-800 mb-2">${resource.title}</h3>
+                                <p class="text-sm text-gray-500 mb-4">${resource.type}</p>
+                                <button class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700 transition">
+                                    Access Resource
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="mt-8 bg-purple-50 border border-purple-200 rounded-lg p-6">
+                        <h3 class="font-semibold text-purple-800 mb-2">🎯 Curated by Experts</h3>
+                        <p class="text-purple-700 text-sm">All resources are verified and recommended by engineers who successfully cleared ${data.name} interviews</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMockInterview(data) {
+            return `
+                <div class="bg-white rounded-lg shadow-md p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">AI-Powered Mock Interview</h2>
+                    
+                    <div class="mb-8 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg p-6 text-white">
+                        <h3 class="text-xl font-bold mb-2">🤖 Realistic Interview Simulation</h3>
+                        <p>Practice with our AI interviewer trained on real ${data.name} interview patterns and evaluation criteria.</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-semibold text-lg mb-4">Select Interview Type</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border-2 border-purple-300 rounded-lg p-6 cursor-pointer hover:bg-purple-50 transition" onclick="startMock('technical')">
+                                <div class="text-4xl mb-3 text-center">💻</div>
+                                <h4 class="font-bold text-center mb-2">Technical Coding</h4>
+                                <p class="text-sm text-gray-600 text-center">Data structures, algorithms, and problem solving</p>
+                            </div>
+                            <div class="border-2 border-blue-300 rounded-lg p-6 cursor-pointer hover:bg-blue-50 transition" onclick="startMock('system')">
+                                <div class="text-4xl mb-3 text-center">🏗️</div>
+                                <h4 class="font-bold text-center mb-2">System Design</h4>
+                                <p class="text-sm text-gray-600 text-center">Architecture and scalability challenges</p>
+                            </div>
+                            <div class="border-2 border-green-300 rounded-lg p-6 cursor-pointer hover:bg-green-50 transition" onclick="startMock('behavioral')">
+                                <div class="text-4xl mb-3 text-center">💬</div>
+                                <h4 class="font-bold text-center mb-2">Behavioral</h4>
+                                <p class="text-sm text-gray-600 text-center">Leadership, teamwork, and culture fit</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="mockInterface" class="hidden">
+                        <div class="bg-gray-50 rounded-lg p-6 mb-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-bold text-lg">Mock Interview Session</h3>
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-sm text-gray-600">Time: <span id="timer" class="font-bold">00:00</span></span>
+                                    <button onclick="endMock()" class="bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-600 transition">
+                                        End Interview
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="interviewChat" class="space-y-4 mb-4 max-h-96 overflow-y-auto">
+                                <!-- Chat messages will appear here -->
+                            </div>
+
+                            <div class="flex space-x-2">
+                                <input 
+                                    type="text" 
+                                    id="userResponse" 
+                                    placeholder="Type your response..." 
+                                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                                    onkeypress="if(event.key === 'Enter') sendResponse()"
+                                >
+                                <button onclick="sendResponse()" class="bg-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-purple-700 transition">
+                                    Send
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                            <p class="text-sm text-blue-800">💡 <strong>Tip:</strong> Think out loud and explain your reasoning. The AI will provide real-time feedback and follow-up questions just like a real interviewer.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">Real-time</div>
+                            <p class="text-gray-600 text-sm">Feedback & Hints</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">Detailed</div>
+                            <p class="text-gray-600 text-sm">Performance Report</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">Unlimited</div>
+                            <p class="text-gray-600 text-sm">Practice Sessions</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        let mockQuestions = {
+            technical: [
+                "Let's start with a coding problem. Can you implement a function to find the longest palindromic substring in a given string?",
+                "Great approach! How would you optimize this for better time complexity?",
+                "Now, let's discuss the space complexity. Can you walk me through your solution?"
+            ],
+            system: [
+                "Design a URL shortening service like bit.ly. Walk me through your high-level architecture.",
+                "How would you handle 1 million requests per second?",
+                "What database would you choose and why?"
+            ],
+            behavioral: [
+                "Tell me about a time when you had a disagreement with a team member. How did you resolve it?",
+                "Can you describe a project where you had to learn a new technology quickly?",
+                "What's your approach to giving feedback to peers?"
+            ]
+        };
+
+        let currentMockType = '';
+        let currentQuestionIndex = 0;
+        let timerInterval;
+        let seconds = 0;
+
+        function startMock(type) {
+            currentMockType = type;
+            currentQuestionIndex = 0;
+            seconds = 0;
+            
+            document.getElementById('mockInterface').classList.remove('hidden');
+            document.getElementById('interviewChat').innerHTML = '';
+            
+            // Start timer
+            timerInterval = setInterval(() => {
+                seconds++;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                document.getElementById('timer').textContent = 
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+            
+            // Add first AI message
+            addMessage('ai', mockQuestions[type][0]);
+        }
+
+        function addMessage(sender, text) {
+            const chat = document.getElementById('interviewChat');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            messageDiv.innerHTML = `
+                <div class="${sender === 'user' ? 'bg-purple-600 text-white' : 'bg-gray-200 text-gray-800'} rounded-lg px-4 py-3 max-w-md">
+                    <p class="text-sm">${text}</p>
+                </div>
+            `;
+            chat.appendChild(messageDiv);
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function sendResponse() {
+            const input = document.getElementById('userResponse');
+            const response = input.value.trim();
+            
+            if (response) {
+                addMessage('user', response);
+                input.value = '';
+                
+                // Simulate AI thinking
+                setTimeout(() => {
+                    currentQuestionIndex++;
+                    if (currentQuestionIndex < mockQuestions[currentMockType].length) {
+                        addMessage('ai', mockQuestions[currentMockType][currentQuestionIndex]);
+                    } else {
+                        addMessage('ai', "Great job! That concludes this mock interview. You'll receive a detailed performance report shortly.");
+                        setTimeout(endMock, 2000);
+                    }
+                }, 1000);
+            }
+        }
+
+        function endMock() {
+            clearInterval(timerInterval);
+            alert('Mock interview completed! Your performance report will be available in your dashboard.');
+            document.getElementById('mockInterface').classList.add('hidden');
+        }
+
+        function backToGrid() {
+            document.getElementById('companyDetails').classList.add('hidden');
+            document.getElementById('companyGrid').classList.remove('hidden');
+        }
+
+        // Event listeners
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => showTab(btn.dataset.tab));
+        });
+
+        document.getElementById('companySearch').addEventListener('input', (e) => {
+            const search = e.target.value.toLowerCase();
+            // In a real app, this would filter companies
+            console.log('Searching for:', search);
+        });
+
+        // Initialize
+        renderCompanyGrid();
+    </script>
+</body>
+</html>
